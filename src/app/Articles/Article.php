@@ -82,7 +82,7 @@ enum Article: string implements PublicArticle
     public function coverAlt(): string
     {
         return match ($this) {
-            self::Honeypot => 'Pszczelarz w serwerowni z palcem na ustach. Napis: Zwabiamy boty w honeypot.',
+            self::Honeypot => 'Pszczelarz w serwerowni z palcem na ustach. Napis: Zwabiamy boty w honeypoty.',
         };
     }
 
