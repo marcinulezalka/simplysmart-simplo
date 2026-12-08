@@ -1,0 +1,38 @@
+# simplysmart/simplysmart
+
+Prywatna paczka z treściami firmy simplysmart. Na razie publiczne artykuły `/artykuly/<tytuł>`: polygon daje stronę,
+trasę i style (`simplysmart/polygon`, docs/artykuly.md), a ta paczka treść i obrazy.
+
+## Instalacja w projekcie
+
+Paczka jest prywatna, więc projekt dodaje ją przez `private-packages.json` (polygon, docs/deploy.md → „Paczki prywatne”):
+
+```json
+{"require": {"simplysmart/simplysmart": "@dev"}}
+```
+
+Potem `composer private:install` i `php artisan polygon:assets` (symlink `public/vendor/simplysmart`).
+
+## Nowy artykuł
+
+1. Przypadek w `Articles\Article`: wartość to tytuł jako slug (`Str::slug()`), teksty w metodach.
+2. Treść: `src/resources/views/articles/content/<slug>.blade.php` (diagramy w `articles/diagrams/`), hashtagi w `hashtags()`.
+3. Obrazy w `src/public/articles/<slug>/`: `cover.jpg` (864 × 1152) i `og.jpg` (1200 × 630, podgląd linku).
+
+## PDF artykułu
+
+Checklista i artykuł w jednym PDF (`Article::pdfFile()`, link „Pobierz checklistę PDF” w treści): widok
+`src/resources/views/articles/pdf/<slug>.blade.php`, plik w `src/public/articles/<slug>/` i w repozytorium. Po zmianie
+treści albo stylów zbuduj go z projektu (Chromium bez interfejsu). Kwadraty checklisty na stronie 1 dostają klikalne
+pola wyboru (AcroForm) z `bin/pdf-checkboxes.php`, który używa zależności deweloperskich paczki (`tecnickcom/tcpdf`,
+`setasign/fpdi`), więc w katalogu paczki musi być `composer install`:
+
+```bash
+php artisan simplysmart:articles:pdf <slug> --chrome=/snap/bin/chromium   # --url=https://simplysmart.pl (stopka)
+```
+
+## Testy
+
+`tests/Integration` uruchamiane z projektu:
+`php artisan test --compact vendor/simplysmart/simplysmart/tests/Integration/Articles/ArticlesTest.php`.
+Bramka paczki: `composer check` (Pint, PHPStan max).

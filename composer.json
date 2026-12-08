@@ -1,0 +1,77 @@
+{
+    "$schema": "https://getcomposer.org/schema.json",
+    "name": "simplysmart/simplysmart",
+    "type": "library",
+    "description": "Simplysmart: prywatna paczka z treściami firmy simplysmart — publiczne artykuły /artykuly/<tytuł> na silniku simplysmart/polygon.",
+    "keywords": [
+        "simplysmart",
+        "artykuly"
+    ],
+    "homepage": "https://github.com/marcinulezalka/simplysmart",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Marcin Ulezalka",
+            "email": "marcin.ulezalka@simplysmart.pl",
+            "role": "Founder"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/marcinulezalka/simplysmart/issues",
+        "source": "https://github.com/marcinulezalka/simplysmart"
+    },
+    "require": {
+        "php": "^8.4",
+        "laravel/framework": "^13.0",
+        "simplysmart/polygon": "@dev"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.27",
+        "phpstan/phpstan": "^2.1",
+        "setasign/fpdi": "^2.6",
+        "tecnickcom/tcpdf": "^6.10"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "../polygon",
+            "options": {
+                "symlink": true
+            }
+        }
+    ],
+    "autoload": {
+        "psr-4": {
+            "Simplysmart\\Simplysmart\\": "src/app/"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Simplysmart\\Simplysmart\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=512M",
+        "check": [
+            "@lint",
+            "@analyse"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Simplysmart\\Simplysmart\\Providers\\SimplysmartServiceProvider"
+            ]
+        },
+        "simplysmart": {
+            "private": true
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
