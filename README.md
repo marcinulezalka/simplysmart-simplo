@@ -3,6 +3,13 @@
 Prywatna paczka z treściami firmy simplysmart. Na razie publiczne artykuły `/artykuly/<tytuł>`: polygon daje stronę,
 trasę i style (`simplysmart/polygon`, docs/artykuly.md), a ta paczka treść i obrazy.
 
+## Strona powitalna
+
+Trasa `/` (`simplysmart.welcome`, `src/routes/root.php`) zastępuje stronę startową projektu: film Polygon
+(`src/public/welcome/polygon.mp4`) na całym ekranie, po jego końcu przejście na `/artykuly`. Bez dźwięku na start
+(wymóg autoodtwarzania), z przyciskami „Włącz dźwięk” i „Pomiń film…”; przy `prefers-reduced-motion` film nie startuje
+sam. Provider ładuje trasę po trasach aplikacji (`booted`), więc wygrywa z `/` z `routes/web.php` projektu.
+
 ## Instalacja w projekcie
 
 Paczka jest prywatna, więc projekt dodaje ją przez `private-packages.json` (polygon, docs/deploy.md → „Paczki prywatne”):
