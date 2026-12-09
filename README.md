@@ -9,6 +9,10 @@ Trasa `/` (`simplysmart.welcome`, `src/routes/root.php`) zastępuje stronę star
 (`src/public/welcome/polygon.mp4`) na całym ekranie, po jego końcu przejście na `/artykuly`. Bez dźwięku na start
 (wymóg autoodtwarzania), z przyciskami „Włącz dźwięk” i „Pomiń film…”; przy `prefers-reduced-motion` film nie startuje
 sam. Provider ładuje trasę po trasach aplikacji (`booted`), więc wygrywa z `/` z `routes/web.php` projektu.
+`SIMPLYSMART_WELCOME=false` (config `simplysmart.welcome.enabled`) wyłącza trasę — na środowisku, na którym `/` należy do
+innej paczki (np. witryna sklepu przy `SHOP_STOREFRONT=true`). Włączona też ustępuje nazwanej trasie `/` innej paczki
+zarejestrowanej wcześniej (np. tablica TV aptis przy `APTIS_TVBOARD_HOME=true`) — zastępuje tylko stockową, bezimienną
+trasę `/` projektu.
 
 ## Instalacja w projekcie
 

@@ -6,6 +6,9 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 
 ### Added
 
+- Przełącznik strony powitalnej `SIMPLYSMART_WELCOME` (config `simplysmart.welcome.enabled`, domyślnie włączona):
+  wyłączona zostawia `/` innej paczce, np. witrynie sklepu na jej środowisku. Włączona też ustępuje, gdy `/` zajęła
+  już nazwana trasa innej paczki (np. tablica TV aptis z `APTIS_TVBOARD_HOME=true`).
 - Strona powitalna `/` (`simplysmart.welcome`): film Polygon na całym ekranie, po nim przejście na `/artykuly`;
   przyciski „Włącz dźwięk” i „Pomiń film”, pasy obok filmu w kolorze krawędzi klatki, bez sesji i ciasteczek.
 - Paczka z treściami simplysmart na silniku artykułów polygonu: artykuł „Honeypot, czyli cyfrowa pułapka na hakerów”
