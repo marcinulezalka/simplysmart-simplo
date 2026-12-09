@@ -35,4 +35,5 @@
 <aside class="pg-article__download" style="--pg-article-download-image: url('{{ asset($article->imagePath('cta-checklista.jpg')) }}')"><p><strong>Checklista dla działu IT</strong>Pytania do wydrukowania i cały artykuł w jednym pliku PDF.</p><a class="pg-button" href="{{ asset($article->pdfPath()) }}" download>Pobierz checklistę PDF</a></aside>
 <h2>Podsumowanie</h2>
 <p>Honeypot daje firmie wczesne ostrzeżenie i wiedzę o tym, jak działają przestępcy. Spełni swoje zadanie pod trzema warunkami: jest odcięty od prawdziwych systemów, uwzględniony w planie wdrożenia i stale nadzorowany.</p>
+<p>Artykuł ukazał się też na LinkedIn: <a href="https://www.linkedin.com/posts/marcin-ul%C4%99%C5%BCa%C5%82ka-53692b6a_cyberbezpieczenstwo-bezpieczenstwo-technologia-share-7536344852351913984-MsYa/">przeczytaj publikację i dołącz do dyskusji</a>.</p>
 <p class="pg-article__meta">Okładka: ilustracja wygenerowana przez AI.</p>
