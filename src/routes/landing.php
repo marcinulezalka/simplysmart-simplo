@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -15,6 +15,6 @@ use Illuminate\Support\Facades\Route;
 use Simplysmart\Polygon\Http\Middleware\RequirePublicSite;
 
 Route::middleware(RequirePublicSite::class)->group(static function (): void {
-    Route::view('skrzynka-bez-dna', 'simplysmart::landing.skrzynka-bez-dna')
-        ->name('simplysmart.landing.skrzynka-bez-dna');
+    Route::view('skrzynka-bez-dna', 'simplo::landing.skrzynka-bez-dna')
+        ->name('simplo.landing.skrzynka-bez-dna');
 });

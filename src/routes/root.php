@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -17,4 +17,4 @@ use Illuminate\Support\Facades\Route;
  * Strona powitalna witryny (`/`): film Polygon, a po nim przejście na artykuły (`/artykuly`). Trasa zastępuje `/`
  * projektu, bo provider ładuje ją po trasach aplikacji; bez middleware, więc bez sesji i ciasteczek.
  */
-Route::view('/', 'simplysmart::welcome.show')->name('simplysmart.welcome');
+Route::view('/', 'simplo::welcome.show')->name('simplo.welcome');

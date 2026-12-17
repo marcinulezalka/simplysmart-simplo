@@ -2,7 +2,7 @@
 <p>Tak działa <strong>honeypot</strong>: fałszywy element systemu, który ma zwabić cyberprzestępcę. Może udawać stronę logowania, panel administratora albo bazę klientów, ale nie zawiera żadnych prawdziwych danych.</p>
 <h2>Jak działa pułapka?</h2>
 <p>Najłatwiej zobaczyć to na przykładzie, w którym podejrzany ruch jest kierowany do honeypota, zanim dotrze do prawdziwego systemu.</p>
-<figure class="pg-article__figure"><div class="pg-article__panel">@include('simplysmart::articles.diagrams.honeypot')</div><figcaption>
+<figure class="pg-article__figure"><div class="pg-article__panel">@include('simplo::articles.diagrams.honeypot')</div><figcaption>
 <div><b class="pg-article__number">1</b><span><strong>Cel napastnika.</strong> Chce dostać się do prawdziwego systemu, ale ta droga jest zamknięta.</span></div>
 <div><b class="pg-article__number">2</b><span><strong>Zmiana trasy.</strong> Jego ruch trafia do honeypota, gdzie można go spokojnie obserwować.</span></div>
 <div><b class="pg-article__number">3</b><span><strong>Odpowiedź pułapki.</strong> Honeypot odpowiada jak zwykły serwer, żeby nie wzbudzić podejrzeń.</span></div>

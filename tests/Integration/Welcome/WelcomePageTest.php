@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -11,14 +11,14 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
-namespace Simplysmart\Simplysmart\Tests\Integration\Welcome;
+namespace Simplysmart\Simplo\Tests\Integration\Welcome;
 
 use Illuminate\Contracts\Console\Kernel;
 use Illuminate\Foundation\Application;
 use Illuminate\Routing\Router;
 use Illuminate\Support\Facades\Route;
 use Simplysmart\Polygon\Http\Controllers\Articles\ListArticlesController;
-use Simplysmart\Simplysmart\Providers\SimplysmartServiceProvider;
+use Simplysmart\Simplo\Providers\SimploServiceProvider;
 use Tests\TestCase;
 
 /**
@@ -33,10 +33,10 @@ class WelcomePageTest extends TestCase
         $response = $this->get('/');
 
         $response->assertOk()
-            ->assertSee('<video id="welcome-video" src="' . asset('vendor/simplysmart/welcome/polygon.mp4') . '"', false)
+            ->assertSee('<video id="welcome-video" src="' . asset('vendor/simplo/welcome/polygon.mp4') . '"', false)
             ->assertSee('href="' . route(ListArticlesController::INDEX_ROUTE) . '"', false);
         $this->assertSame([], $response->headers->getCookies());
-        $this->assertFileExists(SimplysmartServiceProvider::ROOT . '/public/welcome/polygon.mp4');
+        $this->assertFileExists(SimploServiceProvider::ROOT . '/public/welcome/polygon.mp4');
     }
 
     public function test_the_disabled_welcome_page_leaves_the_root_to_other_routes(): void
@@ -44,7 +44,7 @@ class WelcomePageTest extends TestCase
         $this->withEnvironmentValue('SIMPLYSMART_WELCOME', 'false', function (): void {
             $this->refreshApplication();
 
-            $this->assertFalse(Route::has('simplysmart.welcome'));
+            $this->assertFalse(Route::has('simplo.welcome'));
         });
     }
 
@@ -60,7 +60,7 @@ class WelcomePageTest extends TestCase
         $routes->refreshNameLookups();
 
         $this->assertSame('other.home', $routes->get('GET')['/']->getName());
-        $this->assertNull($routes->getByName('simplysmart.welcome'));
+        $this->assertNull($routes->getByName('simplo.welcome'));
     }
 
     /**

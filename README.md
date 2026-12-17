@@ -1,15 +1,15 @@
-# simplysmart/simplysmart
+# simplysmart/simplo
 
 Prywatna paczka z treściami firmy simplysmart. Na razie publiczne artykuły `/artykuly/<tytuł>`: polygon daje stronę,
 trasę i style (`simplysmart/polygon`, docs/artykuly.md), a ta paczka treść i obrazy.
 
 ## Strona powitalna
 
-Trasa `/` (`simplysmart.welcome`, `src/routes/root.php`) zastępuje stronę startową projektu: film Polygon
+Trasa `/` (`simplo.welcome`, `src/routes/root.php`) zastępuje stronę startową projektu: film Polygon
 (`src/public/welcome/polygon.mp4`) na całym ekranie, po jego końcu przejście na `/artykuly`. Bez dźwięku na start
 (wymóg autoodtwarzania), z przyciskami „Włącz dźwięk” i „Pomiń film…”; przy `prefers-reduced-motion` film nie startuje
 sam. Provider ładuje trasę po trasach aplikacji (`booted`), więc wygrywa z `/` z `routes/web.php` projektu.
-`SIMPLYSMART_WELCOME=false` (config `simplysmart.welcome.enabled`) wyłącza trasę — na środowisku, na którym `/` należy do
+`SIMPLYSMART_WELCOME=false` (config `simplo.welcome.enabled`) wyłącza trasę — na środowisku, na którym `/` należy do
 innej paczki (np. witryna sklepu przy `SHOP_STOREFRONT=true`). Włączona też ustępuje nazwanej trasie `/` innej paczki
 zarejestrowanej wcześniej (np. tablica TV aptis przy `APTIS_TVBOARD_HOME=true`) — zastępuje tylko stockową, bezimienną
 trasę `/` projektu.
@@ -19,10 +19,10 @@ trasę `/` projektu.
 Paczka jest prywatna, więc projekt dodaje ją przez `private-packages.json` (polygon, docs/deploy.md → „Paczki prywatne”):
 
 ```json
-{"require": {"simplysmart/simplysmart": "@dev"}}
+{"require": {"simplysmart/simplo": "@dev"}}
 ```
 
-Potem `composer private:install` i `php artisan polygon:assets` (symlink `public/vendor/simplysmart`).
+Potem `composer private:install` i `php artisan polygon:assets` (symlink `public/vendor/simplo`).
 
 ## Nowy artykuł
 
@@ -39,7 +39,7 @@ pola wyboru (AcroForm) z `bin/pdf-checkboxes.php`, który używa zależności de
 `setasign/fpdi`), więc w katalogu paczki musi być `composer install`:
 
 ```bash
-php artisan simplysmart:articles:pdf <slug> --chrome=/snap/bin/chromium   # --url=https://simplysmart.pl (stopka)
+php artisan simplo:articles:pdf <slug> --chrome=/snap/bin/chromium   # --url=https://simplysmart.pl (stopka)
 ```
 
 ## Marki
@@ -50,5 +50,5 @@ kolory motywu): `src/resources/brand/README.md`.
 ## Testy
 
 `tests/Integration` uruchamiane z projektu:
-`php artisan test --compact vendor/simplysmart/simplysmart/tests/Integration/Articles/ArticlesTest.php`.
+`php artisan test --compact vendor/simplysmart/simplo/tests/Integration/Articles/ArticlesTest.php`.
 Bramka paczki: `composer check` (Pint, PHPStan max).

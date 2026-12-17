@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -11,10 +11,10 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
-namespace Simplysmart\Simplysmart\Articles;
+namespace Simplysmart\Simplo\Articles;
 
 use Simplysmart\Polygon\Contracts\PublicArticle;
-use Simplysmart\Simplysmart\Providers\SimplysmartServiceProvider;
+use Simplysmart\Simplo\Providers\SimploServiceProvider;
 
 /**
  * Artykuły simplysmart pod `/artykuly/<tytuł>` (silnik polygonu, docs/artykuly.md). Wartość to człon adresu z tytułu
@@ -95,7 +95,7 @@ enum Article: string implements PublicArticle
         };
     }
 
-    /** PDF z checklistą i artykułem w `public/articles/<slug>/` (simplysmart:articles:pdf). */
+    /** PDF z checklistą i artykułem w `public/articles/<slug>/` (simplo:articles:pdf). */
     public function pdfFile(): string
     {
         return match ($this) {
@@ -107,18 +107,18 @@ enum Article: string implements PublicArticle
     /** Ścieżka PDF z wersją z czasu zmiany pliku, żeby przeglądarka nie podała starego PDF z pamięci podręcznej. */
     public function pdfPath(): string
     {
-        $file = SimplysmartServiceProvider::ROOT . '/public/articles/' . $this->value . '/' . $this->pdfFile();
+        $file = SimploServiceProvider::ROOT . '/public/articles/' . $this->value . '/' . $this->pdfFile();
 
         return $this->imagePath($this->pdfFile()) . '?v=' . (is_file($file) ? filemtime($file) : 0);
     }
 
     public function contentView(): string
     {
-        return SimplysmartServiceProvider::PACKAGE . '::articles.content.' . $this->value;
+        return SimploServiceProvider::PACKAGE . '::articles.content.' . $this->value;
     }
 
     public function imagePath(string $file): string
     {
-        return 'vendor/' . SimplysmartServiceProvider::PACKAGE . '/articles/' . $this->value . '/' . $file;
+        return 'vendor/' . SimploServiceProvider::PACKAGE . '/articles/' . $this->value . '/' . $file;
     }
 }

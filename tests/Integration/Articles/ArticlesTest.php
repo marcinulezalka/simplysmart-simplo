@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -11,13 +11,13 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
-namespace Simplysmart\Simplysmart\Tests\Integration\Articles;
+namespace Simplysmart\Simplo\Tests\Integration\Articles;
 
 use Illuminate\Support\Str;
 use Simplysmart\Polygon\Articles\ArticleRegistry;
 use Simplysmart\Polygon\Http\Controllers\Articles\ShowArticleController;
-use Simplysmart\Simplysmart\Articles\Article;
-use Simplysmart\Simplysmart\Providers\SimplysmartServiceProvider;
+use Simplysmart\Simplo\Articles\Article;
+use Simplysmart\Simplo\Providers\SimploServiceProvider;
 use Tests\TestCase;
 
 /**
@@ -39,7 +39,7 @@ class ArticlesTest extends TestCase
             $response->assertSee('#' . $article->hashtags()[0]);
 
             foreach (['cover.jpg', 'og.jpg', $article->pdfFile()] as $file) {
-                $this->assertFileExists(SimplysmartServiceProvider::ROOT . '/public/articles/' . $article->slug() . '/' . $file);
+                $this->assertFileExists(SimploServiceProvider::ROOT . '/public/articles/' . $article->slug() . '/' . $file);
             }
         }
     }
@@ -68,7 +68,7 @@ class ArticlesTest extends TestCase
 
     public function test_skrzynka_bez_dna_landing_page_is_public_and_sets_no_cookies(): void
     {
-        $response = $this->get(route('simplysmart.landing.skrzynka-bez-dna'));
+        $response = $this->get(route('simplo.landing.skrzynka-bez-dna'));
 
         $response->assertOk()
             ->assertSee('Jesteś')

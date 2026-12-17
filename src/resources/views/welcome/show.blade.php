@@ -1,11 +1,11 @@
-{{-- Strona powitalna (`simplysmart.welcome`, routes/root.php): film Polygon na całym ekranie (public/welcome/polygon.mp4),
+{{-- Strona powitalna (`simplo.welcome`, routes/root.php): film Polygon na całym ekranie (public/welcome/polygon.mp4),
 po jego zakończeniu przejście na artykuły. Autoodtwarzanie bez dźwięku (wymóg przeglądarek), przyciski „Pomiń film”
 i „Włącz dźwięk” (WCAG 2.2.2: ruchomą treść można zatrzymać); przy prefers-reduced-motion film nie startuje sam.
 Pasy obok filmu biorą kolor z krawędzi bieżącej klatki (canvas), więc zlewają się z filmem także w czarnych scenach.
 Bez sesji, ciasteczek i assetów: style i skrypt inline. --}}
 @php
     $articles = route(\Simplysmart\Polygon\Http\Controllers\Articles\ListArticlesController::INDEX_ROUTE);
-    $video = asset('vendor/' . \Simplysmart\Simplysmart\Providers\SimplysmartServiceProvider::PACKAGE . '/welcome/polygon.mp4');
+    $video = asset('vendor/' . \Simplysmart\Simplo\Providers\SimploServiceProvider::PACKAGE . '/welcome/polygon.mp4');
 @endphp
 <!DOCTYPE html>
 <html lang="pl">

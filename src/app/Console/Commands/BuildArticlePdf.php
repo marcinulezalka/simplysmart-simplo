@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -11,19 +11,19 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
-namespace Simplysmart\Simplysmart\Console\Commands;
+namespace Simplysmart\Simplo\Console\Commands;
 
 use Illuminate\Console\Command;
 use Illuminate\Contracts\View\Factory as ViewFactory;
 use RuntimeException;
 use Simplysmart\Polygon\Assets\PackageAssets;
 use Simplysmart\Polygon\Theme\ThemeAssets;
-use Simplysmart\Simplysmart\Articles\Article;
-use Simplysmart\Simplysmart\Providers\SimplysmartServiceProvider;
+use Simplysmart\Simplo\Articles\Article;
+use Simplysmart\Simplo\Providers\SimploServiceProvider;
 use Symfony\Component\Process\Process;
 
 /**
- * Buduje PDF artykułu (Article::pdfFile()) z widoku `simplysmart::articles.pdf.<slug>`: HTML z wbudowanymi stylami
+ * Buduje PDF artykułu (Article::pdfFile()) z widoku `simplo::articles.pdf.<slug>`: HTML z wbudowanymi stylami
  * polygonu (ThemeAssets::ARTICLE) i obrazami, drukowany do PDF przez Chromium bez interfejsu. Kwadraty `.pdf-box`
  * strony 1 dostają klikalne pola wyboru (bin/pdf-checkboxes.php, TCPDF i FPDI z vendor/ paczki): ich położenie mierzy
  * ten sam Chromium na stronie o szerokości obszaru druku. Plik trafia do `public/articles/<slug>/` paczki i jest
@@ -41,7 +41,7 @@ final class BuildArticlePdf extends Command
 
     private const float MM_PER_PX = 25.4 / 96;
 
-    protected $signature = 'simplysmart:articles:pdf
+    protected $signature = 'simplo:articles:pdf
         {article : Slug artykułu}
         {--url=https://simplysmart.pl : Adres witryny w stopce i linkach PDF}
         {--chrome=chromium : Plik Chromium albo Chrome}';
@@ -59,8 +59,8 @@ final class BuildArticlePdf extends Command
         }
 
         $file = $article->pdfFile();
-        $images = SimplysmartServiceProvider::ROOT . '/public/articles/' . $article->slug();
-        $html = $views->make('simplysmart::articles.pdf.' . $article->slug(), [
+        $images = SimploServiceProvider::ROOT . '/public/articles/' . $article->slug();
+        $html = $views->make('simplo::articles.pdf.' . $article->slug(), [
             'article' => $article,
             'siteUrl' => rtrim(self::text($this->option('url')), '/'),
             'styles' => $this->styles($assets),
@@ -68,7 +68,7 @@ final class BuildArticlePdf extends Command
         ])->render();
 
         // Chromium ze snapa widzi tylko katalog domowy, więc pliki robocze leżą tam, a nie w /tmp.
-        $work = (getenv('HOME') ?: sys_get_temp_dir()) . '/simplysmart-article-pdf-' . bin2hex(random_bytes(4));
+        $work = (getenv('HOME') ?: sys_get_temp_dir()) . '/simplo-article-pdf-' . bin2hex(random_bytes(4));
         mkdir($work);
 
         try {
@@ -76,7 +76,7 @@ final class BuildArticlePdf extends Command
             file_put_contents($work . '/article.html', $html);
             (new Process([$chrome, '--headless', '--disable-gpu', '--no-pdf-header-footer', '--print-to-pdf=' . $work . '/article.pdf', 'file://' . $work . '/article.html']))->setTimeout(120)->mustRun();
             file_put_contents($work . '/fields.json', json_encode($this->checkboxes($chrome, $work), JSON_THROW_ON_ERROR));
-            (new Process([PHP_BINARY, SimplysmartServiceProvider::ROOT . '/../bin/pdf-checkboxes.php', $work . '/article.pdf', $work . '/form.pdf', $work . '/fields.json']))->setTimeout(120)->mustRun();
+            (new Process([PHP_BINARY, SimploServiceProvider::ROOT . '/../bin/pdf-checkboxes.php', $work . '/article.pdf', $work . '/form.pdf', $work . '/fields.json']))->setTimeout(120)->mustRun();
             rename($work . '/form.pdf', $images . '/' . $file);
         } finally {
             array_map(unlink(...), glob($work . '/*') ?: []);

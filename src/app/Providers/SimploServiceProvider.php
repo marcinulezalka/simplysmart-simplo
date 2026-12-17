@@ -3,7 +3,7 @@
 declare(strict_types=1);
 
 /**
- * This file is part of simplysmart/simplysmart.
+ * This file is part of simplysmart/simplo.
  *
  * Copyright (c) 2026 Marcin Ulezalka <marcin.ulezalka@simplysmart.pl>
  *
@@ -11,33 +11,33 @@ declare(strict_types=1);
  * See the LICENSE file distributed with this source code.
  */
 
-namespace Simplysmart\Simplysmart\Providers;
+namespace Simplysmart\Simplo\Providers;
 
 use Illuminate\Config\Repository;
 use Illuminate\Routing\Router;
 use Illuminate\Support\ServiceProvider;
 use Simplysmart\Polygon\Articles\ArticleRegistry;
 use Simplysmart\Polygon\Assets\PackageAssets;
-use Simplysmart\Simplysmart\Articles\Article;
-use Simplysmart\Simplysmart\Console\Commands\BuildArticlePdf;
+use Simplysmart\Simplo\Articles\Article;
+use Simplysmart\Simplo\Console\Commands\BuildArticlePdf;
 
 /**
- * Provider paczki simplysmart (auto-discovery): widoki `simplysmart::`, katalog `public/` z obrazami artykułów
- * (Assets\PackageAssets polygonu, `public/vendor/simplysmart/`) i artykuły publiczne w Articles\ArticleRegistry
+ * Provider paczki simplo (auto-discovery): widoki `simplo::`, katalog `public/` z obrazami artykułów
+ * (Assets\PackageAssets polygonu, `public/vendor/simplo/`) i artykuły publiczne w Articles\ArticleRegistry
  * polygonu (`/artykuly/<tytuł>`), strona powitalna `/` z filmem i przejściem na artykuły (routes/root.php, po trasach
- * aplikacji, więc zastępuje `/` projektu; tylko przy `simplysmart.welcome.enabled`, env `SIMPLYSMART_WELCOME`, i gdy
+ * aplikacji, więc zastępuje `/` projektu; tylko przy `simplo.welcome.enabled`, env `SIMPLYSMART_WELCOME`, i gdy
  * `/` nie zajęła wcześniej nazwana trasa innej paczki, np. tablica TV aptis — rootIsTaken()) oraz komenda
- * `simplysmart:articles:pdf` (PDF artykułu z checklistą).
+ * `simplo:articles:pdf` (PDF artykułu z checklistą).
  */
-final class SimplysmartServiceProvider extends ServiceProvider
+final class SimploServiceProvider extends ServiceProvider
 {
-    public const string PACKAGE = 'simplysmart';
+    public const string PACKAGE = 'simplo';
 
     public const string ROOT = __DIR__ . '/../..';
 
     public function register(): void
     {
-        $this->mergeConfigFrom(self::ROOT . '/config/simplysmart.php', self::PACKAGE);
+        $this->mergeConfigFrom(self::ROOT . '/config/simplo.php', self::PACKAGE);
         $this->loadViewsFrom(self::ROOT . '/resources/views', self::PACKAGE);
         $this->callAfterResolving(PackageAssets::class, static fn(PackageAssets $assets) => $assets->add(self::PACKAGE, self::ROOT . '/public'));
         $this->callAfterResolving(ArticleRegistry::class, static fn(ArticleRegistry $articles) => $articles->add(...Article::cases()));

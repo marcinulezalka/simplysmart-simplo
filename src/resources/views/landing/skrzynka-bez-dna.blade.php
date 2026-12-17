@@ -1,5 +1,5 @@
 @php
-    $article = \Simplysmart\Simplysmart\Articles\Article::TajemnicaPustejSkrzynki;
+    $article = \Simplysmart\Simplo\Articles\Article::TajemnicaPustejSkrzynki;
     $articleUrl = route(\Simplysmart\Polygon\Http\Controllers\Articles\ShowArticleController::ROUTE, [
         'article' => $article->slug(),
         'propozycja' => 'apple',

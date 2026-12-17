@@ -878,7 +878,7 @@
             </div>
 
             <div class="ss-tps__hero-actions">
-                <a class="ss-tps__btn ss-tps__btn--primary" href="{{ route('simplysmart.landing.skrzynka-bez-dna') }}">Otwórz pełny Landing Page</a>
+                <a class="ss-tps__btn ss-tps__btn--primary" href="{{ route('simplo.landing.skrzynka-bez-dna') }}">Otwórz pełny Landing Page</a>
                 <a class="ss-tps__btn ss-tps__btn--secondary" href="#checklista-it">Przejdź do checklisty IT</a>
                 <a class="ss-tps__btn ss-tps__btn--secondary" href="#starter-kit">Zobacz Starter Kit ({{ $design['short'] }})</a>
             </div>

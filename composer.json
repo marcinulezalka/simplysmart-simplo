@@ -1,13 +1,13 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "simplysmart/simplysmart",
+    "name": "simplysmart/simplo",
     "type": "library",
-    "description": "Simplysmart: prywatna paczka z treściami firmy simplysmart — publiczne artykuły /artykuly/<tytuł> na silniku simplysmart/polygon.",
+    "description": "Simplo: prywatna paczka z treściami firmy simplysmart — publiczne artykuły /artykuly/<tytuł> na silniku simplysmart/polygon.",
     "keywords": [
         "simplysmart",
         "artykuly"
     ],
-    "homepage": "https://github.com/marcinulezalka/simplysmart",
+    "homepage": "https://github.com/marcinulezalka/simplysmart-simplo",
     "license": "proprietary",
     "authors": [
         {
@@ -17,8 +17,8 @@
         }
     ],
     "support": {
-        "issues": "https://github.com/marcinulezalka/simplysmart/issues",
-        "source": "https://github.com/marcinulezalka/simplysmart"
+        "issues": "https://github.com/marcinulezalka/simplysmart-simplo/issues",
+        "source": "https://github.com/marcinulezalka/simplysmart-simplo"
     },
     "require": {
         "php": "^8.4",
@@ -42,12 +42,12 @@
     ],
     "autoload": {
         "psr-4": {
-            "Simplysmart\\Simplysmart\\": "src/app/"
+            "Simplysmart\\Simplo\\": "src/app/"
         }
     },
     "autoload-dev": {
         "psr-4": {
-            "Simplysmart\\Simplysmart\\Tests\\": "tests/"
+            "Simplysmart\\Simplo\\Tests\\": "tests/"
         }
     },
     "scripts": {
@@ -62,7 +62,7 @@
     "extra": {
         "laravel": {
             "providers": [
-                "Simplysmart\\Simplysmart\\Providers\\SimplysmartServiceProvider"
+                "Simplysmart\\Simplo\\Providers\\SimploServiceProvider"
             ]
         },
         "simplysmart": {
