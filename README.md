@@ -42,6 +42,11 @@ pola wyboru (AcroForm) z `bin/pdf-checkboxes.php`, który używa zależności de
 php artisan simplysmart:articles:pdf <slug> --chrome=/snap/bin/chromium   # --url=https://simplysmart.pl (stopka)
 ```
 
+## Marki
+
+Źródła graficzne marek (simplysmart, polygon) i wspólny system projektowy (logo, dostępność WCAG, kroje,
+kolory motywu): `src/resources/brand/README.md`.
+
 ## Testy
 
 `tests/Integration` uruchamiane z projektu:

@@ -24,6 +24,7 @@ use Simplysmart\Simplysmart\Providers\SimplysmartServiceProvider;
 enum Article: string implements PublicArticle
 {
     case Honeypot = 'honeypot-czyli-cyfrowa-pulapka-na-hakerow';
+    case TajemnicaPustejSkrzynki = 'tajemnica-pustej-skrzynki';
 
     public function slug(): string
     {
@@ -34,6 +35,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 'Honeypot, czyli cyfrowa pułapka na hakerów',
+            self::TajemnicaPustejSkrzynki => 'Tajemnica Pustej Skrzynki',
         };
     }
 
@@ -41,6 +43,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 'Bezpieczeństwo',
+            self::TajemnicaPustejSkrzynki => 'Formularze i IT',
         };
     }
 
@@ -48,6 +51,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 'Jak wcześniej dowiedzieć się, że ktoś próbuje włamać się do firmy? Można zostawić mu fałszywy sejf podłączony do alarmu.',
+            self::TajemnicaPustejSkrzynki => 'Klient kliknął „Wyślij” i nigdy nie dostał odpowiedzi. Wiadomość nie dotarła, a nikt nie wie dlaczego. Jak zaprojektować formularz kontaktowy po biznesowemu, bezpiecznie i bez gubienia zgłoszeń.',
         };
     }
 
@@ -55,6 +59,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 'Jak wcześniej dowiedzieć się o ataku na firmę? Prosto o tym, czym jest honeypot, co daje i jak go bezpiecznie wdrożyć.',
+            self::TajemnicaPustejSkrzynki => 'Jak bezpiecznie obsłużyć formularz kontaktowy na stronie WWW w PHP: zapis w bazie, SMTP, kolejka, ochrona przed botami, CSRF i checklista dla IT.',
         };
     }
 
@@ -62,6 +67,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => '2026-12-08',
+            self::TajemnicaPustejSkrzynki => '2026-12-15',
         };
     }
 
@@ -69,6 +75,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 4,
+            self::TajemnicaPustejSkrzynki => 6,
         };
     }
 
@@ -76,6 +83,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => ['Honeypot', 'Cyberbezpieczeństwo', 'BezpieczeństwoIT', 'Polygon', 'simplysmart'],
+            self::TajemnicaPustejSkrzynki => ['FormularzKontaktowy', 'BezpieczeństwoIT', 'PHP', 'Polygon', 'simplysmart'],
         };
     }
 
@@ -83,6 +91,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 'Pszczelarz w serwerowni z palcem na ustach. Napis: Zwabiamy boty w honeypoty.',
+            self::TajemnicaPustejSkrzynki => 'Sherlock Holmes i doktor Watson z lupą nad skrzynką pocztową w gabinecie z tablicą śledczą. Napis: Tajemnica Pustej Skrzynki.',
         };
     }
 
@@ -91,6 +100,7 @@ enum Article: string implements PublicArticle
     {
         return match ($this) {
             self::Honeypot => 'checklista-honeypot.pdf',
+            self::TajemnicaPustejSkrzynki => 'checklista-tajemnica-pustej-skrzynki.pdf',
         };
     }
 

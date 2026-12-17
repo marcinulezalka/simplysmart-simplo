@@ -50,4 +50,29 @@ class ArticlesTest extends TestCase
             $this->assertSame(Str::slug($article->title()), $article->slug());
         }
     }
+
+    public function test_tajemnica_pustej_skrzynki_switches_between_design_proposals(): void
+    {
+        $url = route(ShowArticleController::ROUTE, ['article' => Article::TajemnicaPustejSkrzynki->slug()]);
+
+        foreach (['md3' => 'Material Design 3', 'flux' => 'Flux', 'apple' => 'Apple Design'] as $key => $label) {
+            $response = $this->get($url . '?propozycja=' . $key);
+
+            $response->assertOk()
+                ->assertSee('data-design="' . $key . '"', false)
+                ->assertSee('Starter Kit: ' . $label)
+                ->assertSee('Sekcja Hero propozycji ' . $label);
+            $this->assertSame([], $response->headers->getCookies());
+        }
+    }
+
+    public function test_skrzynka_bez_dna_landing_page_is_public_and_sets_no_cookies(): void
+    {
+        $response = $this->get(route('simplysmart.landing.skrzynka-bez-dna'));
+
+        $response->assertOk()
+            ->assertSee('Jesteś')
+            ->assertSee('Niszczarka: pocięte na żywo i zgubione');
+        $this->assertSame([], $response->headers->getCookies());
+    }
 }

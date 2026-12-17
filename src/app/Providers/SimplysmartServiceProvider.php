@@ -43,6 +43,8 @@ final class SimplysmartServiceProvider extends ServiceProvider
         $this->callAfterResolving(ArticleRegistry::class, static fn(ArticleRegistry $articles) => $articles->add(...Article::cases()));
 
         $this->app->booted(function (): void {
+            $this->loadRoutesFrom(self::ROOT . '/routes/landing.php');
+
             if ($this->app->make(Repository::class)->boolean(self::PACKAGE . '.welcome.enabled') && ! $this->rootIsTaken()) {
                 $this->loadRoutesFrom(self::ROOT . '/routes/root.php');
             }

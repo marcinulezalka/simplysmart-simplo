@@ -14,3 +14,14 @@ Format: [Keep a Changelog](https://keepachangelog.com/pl/1.1.0/), wersje: [SemVe
 - Paczka z treściami simplysmart na silniku artykułów polygonu: artykuł „Honeypot, czyli cyfrowa pułapka na hakerów”
   (`/artykuly/honeypot-czyli-cyfrowa-pulapka-na-hakerow`) z okładką, podglądem linku, diagramem i hashtagami oraz PDF
   z checklistą pytań do działu IT (klikalne pola wyboru) i artykułem (komenda `simplysmart:articles:pdf`).
+- Artykuł „Tajemnica Pustej Skrzynki” (`/artykuly/tajemnica-pustej-skrzynki`) o formularzu kontaktowym na stronie WWW
+  po biznesowemu: trzy warianty wizualne do podglądu (`?propozycja=md3|flux|apple` — Material Design 3, Flux, Apple
+  Design) i trzy motywy okładki (`?motyw=holmes|kosmos|biuro`), interaktywna checklista dla IT oraz PDF z checklistą
+  i artykułem.
+- Strona `/skrzynka-bez-dna` (`simplysmart.landing.skrzynka-bez-dna`, trasy paczki w `src/routes/landing.php` za
+  middleware `RequirePublicSite` polygonu): samodzielna strona lądowania w wariancie Apple Design / motyw „biuro”
+  tego samego artykułu, bez sesji i ciasteczek.
+- Globalny magazyn źródeł marek `src/resources/brand/`, podzielony per brand (`simplysmart/`, `polygon/`) z
+  częścią wspólną w `shared/`: zasady użycia logo, dostępność (WCAG A/AA/AAA, w tym wariant dużego kontrastu
+  żółto-czarnego `#ffff00` na `#000000`, 19,6:1), kroje czcionek i tokeny kolorów motywu. Nowe pliki logo
+  `*-on-wcag-contrast.svg` dla simplysmart i polygon.
