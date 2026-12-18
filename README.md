@@ -16,7 +16,7 @@ trasę `/` projektu.
 
 ## Instalacja w projekcie
 
-Paczka jest prywatna, więc projekt dodaje ją przez `private-packages.json` (polygon, docs/deploy.md → „Paczki prywatne”):
+Paczka jest prywatna, więc projekt dodaje ją przez `private-packages.json` (simplysmart/deploy, docs/deploy.md → „Paczki prywatne”):
 
 ```json
 {"require": {"simplysmart/simplo": "@dev"}}
